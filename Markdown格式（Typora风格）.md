@@ -123,3 +123,7 @@ int main(){
 
 
 作者wxtt的碎碎念：以上是我对typora软件使用以及markdown语法的一些总结，内容随缘更新，这也是我第一次写md文件，感觉md格式真心好用，唯一让我有点别扭的是不能随意调整每行的字体大小，不过和优点比起来算不上什么了，简洁的界面就是让人感到清爽，Long May The Markdown And Typora🌞。
+
+
+[md格式教程.md](https://github.com/wxtt-github/blog/files/9079707/md.md)
+github展示不了所有的md格式（比如高亮），感兴趣的可以下载源文件查看，体验更佳。
