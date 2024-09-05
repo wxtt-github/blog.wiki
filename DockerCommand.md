@@ -84,3 +84,9 @@ docker images
 docker rmi <镜像ID>
 ```
 
+#### Docker Compose构建
+
+```shell
+docker compose up -d
+```
+
