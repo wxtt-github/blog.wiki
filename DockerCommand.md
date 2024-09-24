@@ -78,6 +78,8 @@ docker ps -a
 docker stop <容器ID>
 # 删除容器，只需要输入容器ID前3位即可
 docker rm <容器ID>
+# 停止所有正在运行的容器，运行以下命令：
+docker stop $(docker ps -aq)
 # 查看镜像信息
 docker images
 # 删除镜像，只需要输入镜像ID前3位即可
