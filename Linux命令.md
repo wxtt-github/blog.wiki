@@ -84,6 +84,6 @@ scp -P 22888 1.txt wxtt@192.168.8.78:/home/wxtt/test
 scp上传文件夹
 
 ```shell
-scp -P 22888 -r <文件夹名> wut@192.168.8.78:/home/wut/test
+scp -P 22888 -r <文件夹名> wxtt@192.168.8.78:/home/wut/test
 ```
 
