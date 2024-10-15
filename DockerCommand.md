@@ -97,3 +97,12 @@ docker stop <容器ID>
 docker stop $(docker ps -aq)
 ```
 
+#### 容器自启动（开启/关闭）
+
+```shell
+# 开启自启动
+docker update –-restart=always <容器ID>
+# 关闭自启动
+docker update --restart=no $(docker ps -q)
+```
+
