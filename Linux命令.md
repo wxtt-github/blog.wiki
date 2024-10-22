@@ -87,3 +87,14 @@ scp上传文件夹
 scp -P 22888 -r <文件夹名> wxtt@192.168.8.78:/home/wut/test
 ```
 
+nohup命令
+
+```shell
+API_PORT=8000 CUDA_VISIBLE_DEVICES=7 nohup <替换命令(nohup前是环境变量)> > /home/wxtt/output.log 2>&1 &
+```
+
+查看nohup命令输出日志的信息
+
+```shell
+tail -f /home/wxtt/output.log 2>&1 &
+```
