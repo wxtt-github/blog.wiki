@@ -96,5 +96,12 @@ API_PORT=8000 CUDA_VISIBLE_DEVICES=7 nohup <替换命令(nohup前是环境变量
 查看nohup命令输出日志的信息
 
 ```shell
-tail -f /home/wxtt/output.log 2>&1 &
+tail -f /home/wxtt/output.log
+```
+
+根据命令关键字查找正在运行的进程
+
+```shell
+ps aux | grep '<命令关键字>'
+如ps aux | grep 'nohup'
 ```
