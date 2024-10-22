@@ -103,5 +103,5 @@ tail -f /home/wxtt/output.log
 
 ```shell
 ps aux | grep '<命令关键字>'
-如ps aux | grep 'nohup'
+如ps aux | grep 'python'
 ```
