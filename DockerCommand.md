@@ -116,3 +116,9 @@ docker save java:8 -o java.tar  #将java:8的镜像导出成tar文件
 # 加载镜像
 docker load -i <镜像名>.tar
 ```
+
+#### 重启docker
+
+```shell
+sudo systemctl restart docker
+```
