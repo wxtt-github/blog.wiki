@@ -106,3 +106,13 @@ docker update –-restart=always <容器ID>
 docker update --restart=no $(docker ps -q)
 ```
 
+#### 离线移植docker镜像
+
+```shell
+# 保存镜像
+docker save <镜像名>:<版本号> -o <镜像名>.tar
+例如
+docker save java:8 -o java.tar  #将java:8的镜像导出成tar文件
+# 加载镜像
+docker load -i <镜像名>.tar
+```
