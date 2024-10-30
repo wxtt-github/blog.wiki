@@ -107,3 +107,27 @@ tail -f /home/wxtt/output.log
 ps aux | grep '<命令关键字>'
 如ps aux | grep 'python'
 ```
+
+用tmux命令替代nohup命令
+> 由于nohup命令有bug，在退出ssh窗口后，后台运行的程序可能会接收到一个death signal，导致程序无法正常运行，因此用tmux命令进行替代
+```shell
+sudo apt-get install tmux   # 安装
+tmux                        # 进入tmux窗口
+exit                        # 退出tmux窗口，或者使用快捷键[ Ctrl+d ]
+tmux new -s ${session-name} # 创建一个会话，并设置绘画名
+# 快捷键[ Ctrl+b ] 是tmux的前缀键，用完前缀键后可以继续按指定键来完成指定命令
+[ Ctrl+b ] [ d ]                         # 将会话与窗口分离，或者[ Ctrl+b ] tmux detach
+tmux ls                                  # 查看所有会话，或者使用tmux list-session
+tmux attach -t ${session-name}           #  根据会话名将terminal窗口接入会话
+tmux kill-session -t ${session-name}     #  根据会话名杀死会话
+tmux switch -t ${session-name}           # 根据会话名切换会话
+tmux rename-session -t 0 ${session-name} # 根据会话名，重命名会话
+例如
+sudo apt-get install tmux
+tmux new -s train_model       # 创建一个会话，并设置绘画名:train_model
+conda activate env_name       # 在tmux会话中，我们激活我们要使用的conda环境
+python train.py               # 在tmux会话中，开始训练我们的模型
+[ Ctrl+b ] [ d ]              # 将会话与窗口分离
+tmux ls                       # 查看我们刚刚创建的会话
+watch -n 1 -c gpustat --color # 监控我们的gpu信息
+```
