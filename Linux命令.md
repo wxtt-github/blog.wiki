@@ -129,5 +129,5 @@ conda activate env_name       # 在tmux会话中，我们激活我们要使用�
 python train.py               # 在tmux会话中，开始训练我们的模型
 [ Ctrl+b ] [ d ]              # 将会话与窗口分离
 tmux ls                       # 查看我们刚刚创建的会话
-watch -n 1 -c gpustat --color # 监控我们的gpu信息
+watch -n 1 nvidia-smi         # 监控我们的gpu信息
 ```
