@@ -32,7 +32,6 @@ xinference engine -e http://127.0.0.1:9997 --model-name <模型ID>
 # 例如下面是查询qwen1.5-chat的各个版本的具体信息
 xinference engine -e http://127.0.0.1:9997 --model-name qwen1.5-chat
 ```
-
 #### 调用大模型
 
 ```
