@@ -164,4 +164,11 @@ python3 -c "import torch; print(torch.cuda.is_available())"
 # 停止并删除容器
 docker stop gpu-server-dev
 docker rm gpu-server-dev
+
+# 复制文件基本语法
+docker cp <主机文件路径> <容器名或ID>:<容器内目标路径>
+# 实际示例（将主机的data.txt复制到容器的/app目录）
+docker cp /path/on/host/data.txt my-container:/app/data.txt
+# 复制整个目录
+docker cp /path/on/host/folder/ my-container:/app/folder/
 ```
