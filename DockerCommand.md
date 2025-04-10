@@ -172,4 +172,7 @@ docker cp <主机文件路径> <容器名或ID>:<容器内目标路径>
 docker cp /path/on/host/data.txt my-container:/app/data.txt
 # 复制整个目录
 docker cp /path/on/host/folder/ my-container:/app/folder/
+
+# 提交容器为新镜像（格式：docker commit [容器ID] [新镜像名]:[标签]）
+docker commit my-container my-custom-image:v1.0
 ```
