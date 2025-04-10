@@ -148,7 +148,8 @@ apt-get install -y wget git build-essential zlib1g-dev libncurses5-dev libgdbm-d
 apt-get install -y python3.10 python3.10-dev python3.10-venv python3-pip
 # 设置Python 3.10为默认
 update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
-update-alternatives --config python3  # 选择3.10
+# 选择3.10
+update-alternatives --config python3
 # 验证Python版本
 python3 --version  # 应显示Python 3.10.x
 
