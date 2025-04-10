@@ -181,5 +181,5 @@ docker exec -it <容器名称或容器ID> /bin/bash
 Ctrl+P,Ctrl+Q,不停止容器
 
 # -d为后台运行
-docker run -d --gpus all --name Anomaly_Detect_API -p 33355:33355 anomaly_detect_api:1.0.0 bash -c "cd /AnomalyDetect_API && python3 app.py"
+docker run -d --gpus all --name <容器名> -p 33355:33355 <镜像名:版本> bash -c "cd /APP && python3 app.py"
 ```
