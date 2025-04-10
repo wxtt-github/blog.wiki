@@ -175,4 +175,11 @@ docker cp /path/on/host/folder/ my-container:/app/folder/
 
 # 提交容器为新镜像（格式：docker commit [容器ID] [新镜像名]:[标签]）
 docker commit my-container my-custom-image:v1.0
+
+# 进入运行中的容器的命令行
+docker exec -it <容器名称或容器ID> /bin/bash
+Ctrl+P,Ctrl+Q,不停止容器
+
+# -d为后台运行
+docker run -d --gpus all --name Anomaly_Detect_API -p 33355:33355 anomaly_detect_api:1.0.0 bash -c "cd /AnomalyDetect_API && python3 app.py"
 ```
