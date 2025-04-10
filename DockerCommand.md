@@ -122,3 +122,46 @@ docker load -i <镜像名>.tar
 ```shell
 sudo systemctl restart docker
 ```
+
+#### 例子,布置N卡Cuda Ubuntu 22.04
+
+```shell
+# 拉取Ubuntu 22.04 + CUDA的基础镜像
+docker pull nvidia/cuda:12.2.0-base-ubuntu22.04
+# 语法：docker save -o [保存文件名] [镜像名]:[标签]
+docker save -o cuda-12.2.0-base-ubuntu22.04.tar nvidia/cuda:12.2.0-base-ubuntu22.04
+# 语法：docker load -i [文件名]
+docker load -i cuda-12.2.0-base-ubuntu22.04.tar
+# 启动容器,进入命令行模式
+docker run -it --gpus all \
+  --name gpu-server-dev \  # 将容器命名为gpu-server-dev
+  -v $(pwd):/app \  # 挂载当前目录到容器的/app,注意是pwd下的文件
+  -p 33355:33355 \  # 暴露端口,左边是主机端口,右边是容器端口
+  nvidia/cuda:12.2.0-base-ubuntu22.04 bash  # 进入容器内部
+
+# 更新软件源
+apt-get update
+# 安装必要工具
+apt-get install -y wget git build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev libgl1 libglib2.0-0
+
+# 安装Python 3.10
+apt-get install -y python3.10 python3.10-dev python3.10-venv python3-pip
+# 设置Python 3.10为默认
+update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
+update-alternatives --config python3  # 选择3.10
+# 验证Python版本
+python3 --version  # 应显示Python 3.10.x
+
+# 升级pip
+pip install --upgrade pip
+pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+
+# 验证GPU是否可用
+nvidia-smi
+# 在Python中验证CUDA是否可用
+python3 -c "import torch; print(torch.cuda.is_available())"
+
+# 停止并删除容器
+docker stop gpu-server-dev
+docker rm gpu-server-dev
+```
