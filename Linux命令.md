@@ -4,6 +4,13 @@ tar压缩
 tar -zcvf <压缩包名>.tar.gz <目录名>
 ```
 
+gzip压缩
+
+```shell
+# 将.tar文件压缩成.tar.gz文件,不加-k会删除.tar文件
+gzip -k <压缩包名>.tar
+```
+
 tar解压
 
 ```shell
