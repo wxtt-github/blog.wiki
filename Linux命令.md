@@ -11,6 +11,13 @@ gzip压缩
 gzip -k <压缩包名>.tar
 ```
 
+gzip解压
+
+```shell
+# 将.tar.gz文件解压成.tar文件,不加-k会删除.tar.gz文件
+gzip -dk <压缩包名>.tar.gz
+```
+
 tar解压
 
 ```shell
