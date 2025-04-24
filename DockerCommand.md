@@ -143,6 +143,8 @@ docker run -it --gpus all \
 apt-get update
 # 安装必要工具
 apt-get install -y wget git build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev libgl1 libglib2.0-0
+# 如果是conda环境
+conda install -c conda-forge libstdcxx-ng
 
 # 安装Python 3.10
 apt-get install -y python3.10 python3.10-dev python3.10-venv python3-pip
