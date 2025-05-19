@@ -145,3 +145,12 @@ python train.py               # 在tmux会话中，开始训练我们的模型
 tmux ls                       # 查看我们刚刚创建的会话
 watch -n 1 nvidia-smi         # 监控我们的gpu信息
 ```
+
+查看端口号
+
+```shell
+netstat -tuln
+或
+ss -tuln
+更推荐第二种方式，更现代化
+```
