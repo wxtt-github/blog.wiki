@@ -1,5 +1,3 @@
-## MySQL安装与使用(Python版)
-
 #### 安装MySQL
 
 ```mysql
