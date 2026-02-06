@@ -1,6 +1,7 @@
 #### 安装docker
 
 ```shell
+2026.02.06更新
 官方安装:
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
