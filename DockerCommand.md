@@ -1,3 +1,14 @@
+#### 安装docker
+
+```shell
+官方安装:
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+推荐安装:
+bash <(wget -qO- https://xuanyuan.cloud/docker.sh)
+```
+
 #### Dockerfile文件内容示例（D必须大写）
 
 ```dockerfile
@@ -10,13 +21,13 @@ CMD node /index.js
 
 #### 创建镜像
 
-```dockerfile
+```shell
 docker build -t <镜像名> .
 ```
 
 #### 查看所有镜像（选其中一个命令即可）
 
-```dockerfile
+```shell
 docker images
 docker image ls
 ```
@@ -25,7 +36,7 @@ docker image ls
 
 > 注意：从Docker Hub拉取的镜像名可能包括账号名
 
-```dockerfile
+```shell
 docker run <镜像名>
 ```
 
@@ -33,7 +44,7 @@ docker run <镜像名>
 
 注：你可以在上传前先标记版本号为latest，这样上传时也不需要加版本号了，默认是latest
 
-```dockerfile
+```shell
 # 登录Docker Hub账号
 docker login
 # 标记镜像
@@ -61,7 +72,7 @@ docker push <账号名>/<镜像名>:<版本号>
 > 注意：有些镜像的拉取不需要版本号也行，不加版本号就是默认版本号为latest，前提是镜像源的版本号得有latest，否则会报错
 
 
-```dockerfile
+```shell
 docker pull <账号名>/<镜像名>:<版本号>
 ```
 
@@ -71,7 +82,7 @@ docker pull <账号名>/<镜像名>:<版本号>
 >
 > 不止可以根据ID删除，根据名字删除也可以
 
-```dockerfile
+```shell
 # 查看所有容器的状态
 docker ps -a
 # 删除容器，只需要输入容器ID前3位即可
