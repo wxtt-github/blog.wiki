@@ -33,6 +33,9 @@ sudo vim /etc/docker/daemon.json
     "https://docker.rainbond.cc",
     "https://docker.xuanyuan.me"
 ]
+
+sudo systemctl daemon-reload
+sudo systemctl restart docker
 ```
 
 #### Dockerfile文件内容示例（D必须大写）
