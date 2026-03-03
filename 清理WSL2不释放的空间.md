@@ -35,9 +35,10 @@ detach vdisk
 
 上述操作执行完毕，`WSL2` 删除文件后空出来的磁盘空间就被释放了。
 
-
+```text
 【附】磁盘压缩有概率造成文件损坏，导致系统无法启动，重装如下
 wsl --list
 wsl --unregister <名称>
 wsl.exe --list --online
 wsl.exe --install <名称>
+```
