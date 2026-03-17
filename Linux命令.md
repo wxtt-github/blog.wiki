@@ -154,3 +154,11 @@ netstat -tuln
 ss -tuln
 更推荐第二种方式，更现代化
 ```
+
+安装缺失依赖以及中文字体
+
+```shell
+sudo apt --fix-broken install
+
+sudo apt install fonts-wqy-zenhei
+```
