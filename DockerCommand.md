@@ -8,6 +8,10 @@ sudo sh get-docker.sh
 
 推荐安装:
 bash <(wget -qO- https://xuanyuan.cloud/docker.sh)
+
+检查是否安装完成
+docker -v
+docker compose version
 ```
 
 #### docker换源
