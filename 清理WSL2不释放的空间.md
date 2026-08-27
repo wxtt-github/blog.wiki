@@ -39,6 +39,7 @@ detach vdisk
 【附】磁盘压缩有概率造成文件损坏，导致系统无法启动，重装如下
 wsl --list
 wsl --unregister <名称>
+wsl --set-default-version 2
 wsl.exe --list --online
 wsl.exe --install <名称>
 ```
